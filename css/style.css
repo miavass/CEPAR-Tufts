@@ -71,6 +71,7 @@
   --ink-soft: #4A4F57;
   --paper: #FFFFFF;
   --paper-soft: #F2EDE7;    /* Candle White */
+  --menu-bg: #F7F5F2;       /* phone menu: a hair off white */
   --line: #E3DED7;
   --line-strong: #C8C1B8;   /* decorative - card and panel edges */
   --line-control: #7C756D;  /* 4.5:1 against paper - every interactive control's border,
@@ -129,6 +130,7 @@
   --ink-soft: #B3BDCC;
   --paper: #0A1322;
   --paper-soft: #101C30;
+  --menu-bg: #101C30;
   --line: #1F2B3F;
   --line-strong: #2F3D55;
   --line-control: #7D8BA3;
@@ -356,10 +358,10 @@ p{ margin: 0 0 1em; }
   .nav__mobile-contact,
   .nav__mobile-settings{ display:block; }
   .nav__links{
-    position:absolute; top: calc(100% + 12px); left:0; right:0;
+    position:absolute; top: calc(100% + 1px); left:0; right:0;
     flex-direction:column; align-items:stretch; gap:0;
-    margin:0; padding: 6px 0; background: var(--paper);
-    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+    margin:0; padding: 6px 0; background: var(--menu-bg);
+    border-bottom:1px solid var(--line); box-shadow: 0 12px 24px rgba(0,46,109,.10);
     display:none; z-index:60;
   }
   .nav__links.open{ display:flex; }
@@ -377,8 +379,9 @@ p{ margin: 0 0 1em; }
      own geometry lands it exactly where the list was. */
   .a11y{ position:static; }
   .a11y__panel{
-    top: calc(100% + 12px); left:0; right:0; width:auto; max-width:none;
-    border-radius:0; border-left:0; border-right:0; box-shadow:none;
+    top: calc(100% + 1px); left:0; right:0; width:auto; max-width:none;
+    border-radius:0; border-left:0; border-right:0; border-top:0;
+    background: var(--menu-bg); box-shadow: 0 12px 24px rgba(0,46,109,.10);
     padding: 18px clamp(22px, 4vw, 52px) 14px;
   }
 }
