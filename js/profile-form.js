@@ -67,9 +67,23 @@
     $("k-topics").dispatchEvent(new Event("change"));
   }
 
+  // Supporters skip the research-specific fields.
+  function setInvolvement(v) {
+    var sup = v === "Supports this work";
+    form.querySelectorAll('input[name="involvement"]').forEach(function (r) { r.checked = r.value === v; });
+    $("research-only").hidden = sup;
+    $("showcase-set").hidden = sup;
+    $("work-legend").textContent = sup ? "Your support" : "Your work";
+    $("blurb-label").textContent = sup ? "One line about how you support this work" : "One line about your work";
+  }
+  form.querySelectorAll('input[name="involvement"]').forEach(function (r) {
+    r.addEventListener("change", function () { setInvolvement(r.value); });
+  });
+
   $("pick").addEventListener("change", function () {
     var p = C.byId(this.value);
     if (!p) return;
+    setInvolvement(p.involvement);
     $("f-name").value = p.name;
     $("f-title").value = p.role;
     $("f-school").value = p.school;
@@ -160,13 +174,46 @@
       return;
     }
     box.hidden = true;
-    form.hidden = true;
-    $("done-msg").textContent = mode === "edit"
-      ? "Your changes will be reviewed before your profile is updated. Your current profile stays up in the meantime."
-      : "It will be reviewed before it appears in the directory. If anything needs checking, you'll get an email.";
-    $("done").hidden = false;
-    $("done").focus();
+
+    // Send by email through FormSubmit (js/config.js). A chosen photo goes
+    // along as an attachment (FormSubmit allows up to 10 MB per submission).
+    var data = new FormData(form);
+    data.delete("photo");
+    if ($("f-photo").files.length) data.append("attachment", $("f-photo").files[0]);
+    var who = $("f-name").value.trim();
+    data.append("form_type", mode === "edit" ? "Profile update" : "New profile");
+    data.append("_subject", (mode === "edit" ? "CEPAR profile update: " : "New CEPAR profile: ") + who);
+    if (mode === "edit" && pick.value) {
+      var existing = C.byId(pick.value);
+      data.set("existing_profile", existing ? existing.name : pick.value);
+    }
+
+    var btn = $("submit-btn");
+    var label = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = "Sending…";
+    window.CEPAR_SEND(data).then(function () {
+      form.hidden = true;
+      $("done-msg").textContent = mode === "edit"
+        ? "Your changes will be reviewed before your profile is updated. Your current profile stays up in the meantime."
+        : "It will be reviewed before it appears in the directory. If anything needs checking, you'll get an email.";
+      $("done").hidden = false;
+      $("done").focus();
+    }, function (err) {
+      btn.disabled = false;
+      btn.textContent = label;
+      box.innerHTML = "<p><b>Your profile wasn't sent.</b> " + C.esc(err.message) +
+        ' If it keeps happening, email <a href="mailto:tcrc@tufts.edu">tcrc@tufts.edu</a>.</p>';
+      box.hidden = false;
+      box.focus();
+    });
   });
+
+  // Live sending vs prototype mode: adjust the wording so it's never misleading.
+  if (window.CEPAR_SEND && window.CEPAR_SEND.live) {
+    $("proto-note").hidden = true;
+    $("done-proto").hidden = true;
+  }
 
   // Error summary links move focus to the field.
   $("form-errors").addEventListener("click", function (e) {

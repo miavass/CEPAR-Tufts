@@ -37,6 +37,7 @@
         '<span aria-hidden="true">' + esc(C.initials(p.name)) + "</span></div>" +
       "<div>" +
         (p.sample ? '<span class="sample-tag">Sample profile, invented for the prototype</span>' : "") +
+        (p.supporter ? ' <span class="supporter-tag">Supporter</span>' : "") +
         "<h1>" + esc(p.name) + "</h1>" +
         '<p class="phead__role">' + esc(p.role) + " · " + esc(p.school) + "</p>" +
         '<p class="phead__blurb">' + esc(p.blurb) + "</p>" +
@@ -45,22 +46,25 @@
     "</div>";
 
   var html = "";
-  html += '<div class="block"><h2>Current work</h2>' +
-    "<p><b>" + esc(p.project) + "</b></p>" +
-    "<p>Community partner: " + esc(p.partner) + "</p>";
-  if (p.showcase) {
-    html += '<p><a class="reset-link" href="work.html#current">Explore this project on Projects &amp; Impact →</a></p>';
+  if (p.project) {
+    html += '<div class="block"><h2>Current work</h2>' +
+      "<p><b>" + esc(p.project) + "</b></p>" +
+      "<p>Community partner: " + esc(p.partner) + "</p>";
+    if (p.showcase) {
+      html += '<p><a class="reset-link" href="work.html#current">Explore this project on Projects &amp; Impact →</a></p>';
+    }
+    html += "</div>";
   }
-  html += "</div>";
 
-  html += '<div class="block"><h2>Research areas</h2>' +
-    '<h3 class="mini">Topics</h3>' + tags(p.topics, "topic") +
-    '<h3 class="mini">Methods</h3>' + tags(p.methods) +
-    '<h3 class="mini">Communities</h3>' + tags(p.communities) +
-    '<h3 class="mini">Places</h3>' + tags(p.places) +
-    "</div>";
+  var areas = [["Topics", p.topics, "topic"], ["Methods", p.methods], ["Communities", p.communities], ["Places", p.places]]
+    .filter(function (a) { return a[1] && a[1].length; });
+  if (areas.length) {
+    html += '<div class="block"><h2>' + (p.supporter ? "Connections" : "Research areas") + "</h2>" +
+      areas.map(function (a) { return '<h3 class="mini">' + a[0] + "</h3>" + tags(a[1], a[2]); }).join("") +
+      "</div>";
+  }
 
-  html += '<div class="block"><h2>Wants to work on next</h2><ul class="plain-list">' +
+  html += '<div class="block"><h2>' + (p.supporter ? "Interested in" : "Wants to work on next") + '</h2><ul class="plain-list">' +
     p.interests.map(function (i) { return "<li>" + esc(i) + "</li>"; }).join("") + "</ul></div>";
 
   html += '<div class="block"><h2>Links</h2>' +
@@ -70,7 +74,7 @@
 
   rail.innerHTML =
     '<p class="rail__head">Connect</p>' +
-    '<div class="railbox railbox--static"><h3>Open to</h3>' + tags(p.open) + "</div>" +
+    (p.open.length ? '<div class="railbox railbox--static"><h3>Open to</h3>' + tags(p.open) + "</div>" : "") +
     '<a class="railbox" href="mailto:tcrc@tufts.edu?subject=' + encodeURIComponent("Introduction to " + p.name) + '">' +
       "<h3>Ask for an introduction</h3><p>TCRC can connect you, so you don't have to send a cold email.</p>" +
       '<span class="go">Email TCRC →</span></a>' +

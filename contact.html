@@ -82,75 +82,17 @@ if(s.theme)r.setAttribute("data-theme","dark");}catch(e){}
 
 <main id="main">
 
-<section class="section" id="contact-form">
-  <div class="container grid-2">
-    <div>
-      <div class="frontdoor__mark"></div>
-      <span class="eyebrow">Send a message</span>
-      <h1>Get in touch</h1>
-      <p class="lede">Fill out the form and your message will go to the right person. For a faster reply, you can also email directly.</p>
-      <div class="divider" style="margin:28px 0;"></div>
-      <p class="contact-meta__label">Email</p>
-      <p class="contact-meta__value"><a href="mailto:tcrc@tufts.edu">tcrc@tufts.edu</a></p>
-      <p class="contact-meta__label">Based at</p>
-      <p class="contact-meta__value">Tisch College Community Research Center, Tufts University</p>
-    </div>
-
-    <div class="form-wrap">
-      <form class="pform" id="contact-form-el" novalidate>
-        <div class="form-row">
-          <div class="field">
-            <label for="c-fname">First name</label>
-            <input id="c-fname" type="text" autocomplete="given-name" required>
-          </div>
-          <div class="field">
-            <label for="c-lname">Last name</label>
-            <input id="c-lname" type="text" autocomplete="family-name" required>
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="field">
-            <label for="c-email">Email</label>
-            <input id="c-email" type="email" autocomplete="email" required>
-          </div>
-          <div class="field">
-            <label for="c-as">I am a…</label>
-            <select id="c-as" required aria-describedby="c-route">
-              <option value="" disabled selected>Select one</option>
-              <option value="researcher">Researcher</option>
-              <option value="faculty">Faculty member</option>
-              <option value="partner">Community partner</option>
-              <option value="student">Student</option>
-              <option value="funder">Funder</option>
-              <option value="other">Other</option>
-            </select>
-          </div>
-        </div>
-        <div class="field" id="c-other-wrap" hidden>
-          <label for="c-other">Please specify</label>
-          <input id="c-other" type="text" placeholder="e.g. journalist, city staff, alum">
-        </div>
-        <p class="hint contact-route" id="c-route" aria-live="polite"></p>
-        <div class="field">
-          <label for="c-msg">Message</label>
-          <textarea id="c-msg" rows="5" required></textarea>
-        </div>
-        <p class="form-error" id="c-error" role="alert" hidden></p>
-        <button type="submit" class="btn btn--primary" style="width:100%;">Submit</button>
-        <p class="hint" style="margin-top:14px;">Prototype form. Nothing you enter here is sent or saved.</p>
-      </form>
-      <div class="done" id="c-done" tabindex="-1" hidden>
-        <h2>Thanks, your message is ready to send</h2>
-        <p id="c-done-msg"></p>
-        <p class="muted">This is a prototype, so nothing was actually sent.</p>
-      </div>
-    </div>
+<section class="page-head">
+  <div class="container">
+    <div class="frontdoor__mark"></div>
+    <h1>Get in touch</h1>
+    <p class="lede">Not sure who to ask? Write to <a href="mailto:tcrc@tufts.edu" class="reset-link">tcrc@tufts.edu</a>. The Tisch College Community Research Center convenes the university-wide coalition and passes messages to the right person.</p>
   </div>
 </section>
 
 <section class="section" id="who" data-toc="Contacts">
   <div class="container">
-    <h2 style="margin-bottom:34px;">Other points of contact</h2>
+    <h2 style="margin-bottom:34px;">Points of contact</h2>
     <div class="contact-grid">
 
       <div class="contact-card">
@@ -192,7 +134,7 @@ if(s.theme)r.setAttribute("data-theme","dark");}catch(e){}
     <div class="footer-grid">
       <div>
         <div class="footer-logo"><span class="wordmark">CEPAR<span class="at">@</span>Tufts</span></div>
-        <p style="font-size:15px; max-width:300px;">A coalition of Tufts researchers advocating for inclusive, participatory and collaborative community research.</p>
+        <p style="font-size:15px; max-width:300px;">A university-wide coalition of Tufts researchers advocating for inclusive, participatory and collaborative community research.</p>
       </div>
       <div>
         <h2>Explore</h2>
@@ -211,10 +153,10 @@ if(s.theme)r.setAttribute("data-theme","dark");}catch(e){}
         </ul>
       </div>
       <div>
-        <h2>Part of</h2>
+        <h2>University-wide</h2>
         <ul>
-          <li>Tisch College Community Research Center</li>
-          <li>Tufts University</li>
+          <li>Supported by the Office of the Provost</li>
+          <li>Convened by the Tisch College Community Research Center</li>
         </ul>
       </div>
     </div>
@@ -227,6 +169,5 @@ if(s.theme)r.setAttribute("data-theme","dark");}catch(e){}
 
 <script src="js/main.js"></script>
 <script src="js/a11y.js"></script>
-<script src="js/contact.js"></script>
 </body>
 </html>

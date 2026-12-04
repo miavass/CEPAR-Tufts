@@ -143,7 +143,26 @@
       communities: ["Municipal staff", "Community data groups"], places: ["Somerville", "Chelsea"],
       project: "Who gets to see municipal data, and who decides", partner: "Example City Data Office",
       interests: ["Algorithmic impact assessment", "Community data trusts"],
-      open: ["Co-investigators", "New community partnerships"], daysAgo: 56 }
+      open: ["Co-investigators", "New community partnerships"], daysAgo: 56 },
+
+    /* Supporters: people who back this work but don't do community-engaged
+       research themselves (CEPAR feedback, Nov 2026). They fill in fewer
+       fields, so project, topics and methods can be left empty. */
+    { name: "Dana Whitcombe", role: "Associate Dean for Research Administration", school: "Arts & Sciences",
+      discipline: "Research administration", involvement: "Supports this work",
+      topics: [], methods: [], communities: [], places: [],
+      project: "", partner: "",
+      blurb: "Helps researchers work through grant rules and paying community partners.",
+      interests: ["Simpler payment processes for community partners"],
+      open: ["Student researchers"], daysAgo: 20 },
+
+    { name: "Rafael Okonkwo-Lind", role: "Director, Community Relations", school: "Central administration",
+      discipline: "Community relations", involvement: "Supports this work",
+      topics: [], methods: [], communities: ["Neighborhood associations"], places: ["Medford", "Somerville"],
+      project: "", partner: "",
+      blurb: "Connects faculty with neighborhood organizations near the Tufts campuses.",
+      interests: ["Introductions between new faculty and local organizations"],
+      open: ["New community partnerships"], daysAgo: 64 }
   ];
 
   /* Members who have opted in to an in-depth project showcase
@@ -163,6 +182,8 @@
     p.id = slug(p.name);
     // One line for the directory card. Members write this themselves on the form.
     if (!p.blurb) p.blurb = p.project + ", with " + p.partner + ".";
+    if (!p.involvement) p.involvement = "Does this work";
+    p.supporter = p.involvement === "Supports this work";
     p.showcase = SHOWCASE.indexOf(p.name) !== -1;
     p.sample = true;
   });

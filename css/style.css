@@ -806,3 +806,119 @@ p{ margin: 0 0 1em; }
 .contact-route{ margin: -6px 0 18px; }
 .contact-route:empty{ display:none; }
 .form-error{ color: var(--clay-deep); font-weight:600; margin: 0 0 14px; }
+
+/* ===========================================================
+   Placeholders, photo slots and quotes (Nov 30 feedback)
+   Everything here marks content CEPAR still needs to supply.
+   =========================================================== */
+.ph-tag{ display:inline-block; font-size:0.75rem; font-weight:700; letter-spacing:.02em; text-transform:uppercase;
+  color: var(--amber); background: var(--amber-tint); padding: 2px 8px; border-radius:4px; margin: 0 6px 6px 0; vertical-align: middle; }
+.read .caveat-line{ margin-top: 14px; }
+
+.photo-slot, .photo-frame{
+  display:flex; align-items:center; justify-content:center; text-align:center;
+  background: var(--pine-tint); border: 1.5px dashed var(--line-control); border-radius: var(--radius);
+  color: var(--ink-soft); font-size: 0.9375rem; line-height:1.5;
+}
+.photo-slot{ aspect-ratio: 16 / 9; margin: 26px 0 0; padding: 20px 28px; }
+.photo-slot span::before, .photo-frame span::before{ content:""; display:block; width:28px; height:22px; margin: 0 auto 8px;
+  border:2px solid currentColor; border-radius:4px; opacity:.55; }
+.photo-slot--wide{ aspect-ratio: 21 / 9; }
+
+.quote{ margin: 30px 0 0; padding: 4px 0 4px 22px; border-left: 4px solid var(--clay); }
+.quote blockquote{ margin: 0; font-family: var(--font-display); font-size: 1.375rem; line-height:1.45; color: var(--pine-deep); }
+.quote figcaption{ margin-top: 10px; font-size: 0.9375rem; font-weight:600; color: var(--ink-soft); }
+
+/* ---------- History timeline ---------- */
+.tl{ margin: 28px 0 0; }
+.tl__track{ list-style:none; margin:0; padding: 6px 2px 14px; display:flex; gap: 14px; overflow-x:auto;
+  scroll-snap-type: x proximity; position:relative; }
+.tl__track li{ flex: 0 0 152px; scroll-snap-align: start; }
+.tl__item{
+  width:100%; height:100%; display:flex; flex-direction:column; align-items:flex-start; gap: 8px; text-align:left;
+  font: inherit; color: var(--ink); background: var(--paper); cursor:pointer;
+  border:1px solid var(--line-control); border-top: 4px solid var(--line-strong); border-radius: 10px; padding: 12px;
+  transition: border-color var(--motion), background var(--motion);
+}
+.tl__item:hover{ background: var(--pine-tint); }
+.tl__item.is-active{ border-top-color: var(--tufts-blue); background: var(--pine-tint); }
+.tl__item[aria-pressed="true"]{ border-color: var(--pine); border-top-color: var(--pine); }
+.tl__item:focus-visible{ outline: 3px solid var(--clay); outline-offset: 2px; }
+.tl__year{ font-family: var(--font-display); font-size: 1.25rem; font-weight:600; color: var(--pine-deep); line-height:1.1; }
+.tl__img{ width:100%; aspect-ratio: 4 / 3; border-radius: 6px; object-fit: cover; font-size: 0.75rem; }
+.tl__img.photo-frame span::before{ width:20px; height:16px; margin-bottom:4px; }
+.tl__title{ font-size: 0.9375rem; font-weight:600; line-height:1.35; }
+.tl__detail{ margin-top: 10px; background: var(--paper); border:1px solid var(--line-strong); border-left: 4px solid var(--pine);
+  border-radius: var(--radius); padding: 18px 22px; min-height: 120px; }
+.tl__detail h3{ margin: 0 0 6px; font-size: 1.1875rem; }
+.tl__detail p{ margin: 0; }
+.tl__detail-year{ font-size: 0.8125rem; font-weight:700; color: var(--ink-soft); margin-bottom: 2px !important; }
+[data-contrast="high"] .tl__item[aria-pressed="true"]{ text-decoration: underline; }
+
+/* ---------- Fellows ---------- */
+.fellows{ display:grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 16px; margin-top: 22px; }
+.fellow{ background: var(--paper); border:1px solid var(--line-strong); border-radius: var(--radius); overflow:hidden; display:flex; flex-direction:column; }
+.fellow__img{ width:100%; aspect-ratio: 1 / 1; object-fit:cover; border-radius:0; border-width: 0 0 1.5px 0; font-size: 0.8125rem; }
+.fellow__body{ padding: 14px 16px 18px; }
+.fellow__body h3{ margin: 0 0 2px; font-size: 1.0625rem; }
+.fellow__program{ font-size: 0.875rem; color: var(--ink-soft); margin: 0 0 8px; }
+.fellow__body p:last-child{ font-size: 0.9375rem; margin:0; }
+.fellow.is-ph h3, .supporter.is-ph b{ color: var(--ink-soft); }
+
+/* ---------- Supporters ---------- */
+.support__head{ font-size: 1.0625rem; margin: 26px 0 12px; }
+.supporters{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 12px; }
+.supporter{ display:flex; align-items:center; gap: 12px; background: var(--paper); border:1px solid var(--line-strong); border-radius: 10px; padding: 12px 14px; }
+.supporter.is-ph{ border-style: dashed; border-color: var(--line-control); }
+.supporter__avatar{ flex: 0 0 40px; height:40px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  background: var(--pine-tint); color: var(--pine); font-weight:700; font-size: 0.875rem; }
+.supporter b{ display:block; font-size: 0.96875rem; line-height:1.3; color: var(--ink); }
+.supporter__role{ display:block; font-size: 0.84375rem; color: var(--ink-soft); }
+.units{ list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap: 8px; }
+.units li{ font-size: 0.9375rem; padding: 6px 12px; border-radius: 999px; background: var(--clay-tint); color: var(--clay-deep); }
+/* Beat the .read paragraph/heading defaults inside the new components */
+.read .fellow__body h3, .read .tl__detail h3{ font-family: var(--font-body); font-weight:700; color: var(--ink); letter-spacing:0; }
+.read .fellow__body h3{ font-size: 1.0625rem; }
+.read .tl__detail h3{ font-size: 1.1875rem; }
+.read .fellow__program{ font-size: 0.875rem; line-height:1.4; color: var(--ink-soft); margin: 0 0 8px; }
+.read .fellow__body p:last-child{ font-size: 0.9375rem; line-height:1.5; margin:0; }
+.read .tl__detail p{ font-size: 1rem; }
+.read .tl__detail .tl__detail-year{ font-size: 0.8125rem; font-weight:700; color: var(--ink-soft); }
+.read .support__head{ font-family: var(--font-body); font-weight:700; font-size: 1.0625rem; color: var(--ink); letter-spacing:0; }
+.read .tl__hint{ font-size: 0.9375rem; margin: 24px 0 -14px; }
+.impact-row{ display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 32px; align-items:center; margin-top: 48px; }
+.impact-row .photo-slot, .impact-row .quote{ margin-top:0; }
+.supporter-tag{ display:inline-block; font-size:0.75rem; font-weight:700; letter-spacing:.02em; text-transform:uppercase;
+  color: var(--clay-deep); background: var(--clay-tint); padding: 2px 8px; border-radius:4px; margin: 0 0 4px 4px; }
+.quote{ margin-bottom: 26px; }
+
+/* ===========================================================
+   Full-width content when there is no sidebar (Dec 1)
+   Paragraphs keep a readable line length (~75 characters);
+   everything else spans the container.
+   =========================================================== */
+.read--wide p{ max-width: 75ch; }
+.read--wide .event p{ max-width: 75ch; }
+.read--after-split{ margin-top: 56px; padding-top: 56px; border-top: 1px solid var(--line); }
+.read--wide .tl__track li{ flex-basis: 180px; }
+
+/* Profile form: two columns on wide screens */
+.pform--wide{ max-width:none; }
+.pform--wide .fset, .pform--wide #research-only:not([hidden]){ display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); column-gap: 32px; }
+.pform--wide .fset > *, .pform--wide #research-only > *{ grid-column: 1 / -1; }
+.pform--wide .fset > .field--half, .pform--wide #research-only > .field--half{ grid-column: auto; }
+.pform--wide .fset > legend{ float:none; }
+@media (max-width: 760px){
+  .pform--wide .fset, .pform--wide #research-only:not([hidden]){ grid-template-columns: 1fr; }
+  .pform--wide .fset > .field--half, .pform--wide #research-only > .field--half{ grid-column: 1 / -1; }
+}
+.read--wide .tl__track li{ flex: 1 0 160px; }
+.hp{ position:absolute !important; left:-9999px; width:1px; height:1px; overflow:hidden; }
+.read--wide .photo-slot{ aspect-ratio: 21 / 9; }
+@media (max-width: 600px){ .read--wide .photo-slot{ aspect-ratio: 4 / 3; } }
+
+/* Profile form: embedded Google Form (Dec 3) */
+.gform{ margin-top: 24px; }
+.gform__frame{ display:block; width:100%; border:1px solid var(--line-strong); border-radius: var(--radius); background: var(--paper); }
+.gform__placeholder{ border: 1.5px dashed var(--line-control); border-radius: var(--radius); background: var(--pine-tint); padding: 48px 28px; text-align:center; }
+.read .gform__placeholder p{ margin: 6px auto; max-width: 60ch; }

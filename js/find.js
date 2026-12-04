@@ -13,6 +13,7 @@
   var PAGE_SIZE = 12;
 
   var FACETS = [
+    { key: "involvement", label: "Involvement" },
     { key: "topics",      label: "Research topic" },
     { key: "methods",     label: "Method" },
     { key: "communities", label: "Community or population" },
@@ -150,7 +151,7 @@
     var host = document.getElementById("pills");
     host.innerHTML = "";
     var items = [];
-    if (openFilter) items.push({ label: "Open to: " + openFilter, remove: function () { openFilter = ""; } });
+    if (openFilter) items.push({ label: "Open to: " + openFilter, remove: function () { openFilter = ""; dropOpenParam(); } });
     FACETS.forEach(function (f) {
       selected[f.key].forEach(function (v) {
         items.push({ label: v, remove: function () { selected[f.key].splice(selected[f.key].indexOf(v), 1); } });
@@ -184,6 +185,7 @@
       '<div class="pcard__avatar" aria-hidden="true">' + esc(C.initials(p.name)) + "</div>" +
       '<div class="pcard__body">' +
         (p.sample ? '<span class="sample-tag">Sample profile</span>' : "") +
+        (p.supporter ? '<span class="supporter-tag">Supporter</span>' : "") +
         '<h3><a href="profile.html?id=' + encodeURIComponent(p.id) + '">' + esc(p.name) + "</a></h3>" +
         '<p class="pcard__role">' + esc(p.role) + " · " + esc(p.school) + "</p>" +
         '<p class="pcard__blurb">' + esc(p.blurb) + "</p>" +
@@ -233,10 +235,23 @@
     renderPills();
   }
 
+  // Drop a filter that came in through the address (e.g. find.html?open=...
+  // from the homepage boxes), so Back or Reload doesn't bring it back.
+  function dropOpenParam() {
+    try {
+      var u = new URL(window.location.href);
+      if (u.searchParams.has("open")) {
+        u.searchParams.delete("open");
+        history.replaceState(null, "", u.pathname + (u.search ? u.search : "") + u.hash);
+      }
+    } catch (e) {}
+  }
+
   function clearAll() {
     FACETS.forEach(function (f) { selected[f.key] = []; });
     query = "";
     openFilter = "";
+    dropOpenParam();
     shown = PAGE_SIZE;
     document.getElementById("q").value = "";
     render();
