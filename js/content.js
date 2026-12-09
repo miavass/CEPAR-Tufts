@@ -32,7 +32,7 @@
         detail: "A set of recommendations for the SBER IRB, the point at which participatory research most often stalls.",
         placeholder: true },
       { year: "2026", title: "Fall Research Forum",
-        image: "", alt: "",
+        image: "img/forum-2026-panel.jpg", alt: "Four panelists at a table under a screen reading CEPAR@Tufts Forum, September 18, 2026",
         detail: "September 18, 2026: researchers give five-minute talks on a current project, then put a critical question to the room.",
         placeholder: true },
       { year: "Now", title: "Four subcommittees",

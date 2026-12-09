@@ -922,3 +922,14 @@ p{ margin: 0 0 1em; }
 .gform__frame{ display:block; width:100%; border:1px solid var(--line-strong); border-radius: var(--radius); background: var(--paper); }
 .gform__placeholder{ border: 1.5px dashed var(--line-control); border-radius: var(--radius); background: var(--pine-tint); padding: 48px 28px; text-align:center; }
 .read .gform__placeholder p{ margin: 6px auto; max-width: 60ch; }
+
+/* Real photos (Dec 9). Same spots and shapes as the placeholders. */
+.photo{ margin: 26px 0 0; }
+.photo img{ display:block; width:100%; height:auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius); background: var(--pine-tint); }
+.photo--wide img{ aspect-ratio: 21 / 9; }
+.photo--group img{ object-position: 50% 62%; }
+.photo--room img{ object-position: 50% 36%; }
+.photo figcaption{ margin-top: 8px; font-size: 0.875rem; color: var(--ink-soft); }
+.read .photo figcaption{ font-size: 0.875rem; }
+.impact-row .photo{ margin-top: 0; }
+@media (max-width: 600px){ .photo--wide img{ aspect-ratio: 4 / 3; } }
