@@ -933,3 +933,41 @@ p{ margin: 0 0 1em; }
 .read .photo figcaption{ font-size: 0.875rem; }
 .impact-row .photo{ margin-top: 0; }
 @media (max-width: 600px){ .photo--wide img{ aspect-ratio: 4 / 3; } }
+
+/* Timeline with real entries (Dec 9): cards without a photo stay text-only */
+.read .tl__lede{ font-weight: 600; color: var(--ink); margin: 24px 0 0; }
+.read .tl__lede + .tl__hint{ margin-top: 6px; }
+.tl__item{ justify-content: flex-start; }
+.tl__detail.has-img{ display:grid; grid-template-columns: minmax(0, 260px) 1fr; gap: 20px; align-items:center; }
+.tl__detail-img{ width:100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; display:block; }
+@media (max-width: 600px){ .tl__detail.has-img{ grid-template-columns: 1fr; } }
+
+/* History timeline, Dec 9 redesign: 3 x 2 grid, all text visible */
+.read .tl2__lede{ font-size: 1.125rem; color: var(--ink-soft); margin: 4px 0 0; }
+.tl2{ list-style:none; margin: 28px 0 40px; padding:0; display:grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; counter-reset: none; }
+.tl2__item{ background: var(--paper); border: 1px solid var(--line-strong); border-top: 6px solid var(--tl2-bar, var(--pine)); border-radius: var(--radius); padding: 22px 24px 26px; }
+.tl2--1{ --tl2-bar: var(--pine-deep); }
+.tl2--2{ --tl2-bar: var(--pine); }
+.tl2--3{ --tl2-bar: var(--tufts-blue); }
+.tl2--4{ --tl2-bar: var(--clay); }
+.tl2--5{ --tl2-bar: var(--amber); }
+.tl2--6{ --tl2-bar: var(--proto-accent); }
+.read .tl2__year{ font-family: var(--font-display); font-size: 2.25rem; line-height: 1; font-weight: 600; color: var(--pine-deep); margin: 0 0 14px; }
+.read .tl2__title{ font-family: var(--font-body); font-size: 1.1875rem; font-weight: 700; line-height: 1.3; letter-spacing: 0; color: var(--ink); margin: 0 0 8px; }
+.read .tl2__detail{ font-size: 1rem; line-height: 1.6; color: var(--ink-soft); margin: 0; max-width: none; }
+@media (max-width: 960px){ .tl2{ grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px){ .tl2{ grid-template-columns: 1fr; gap: 14px; } .read .tl2__year{ font-size: 1.875rem; } }
+
+/* Tighter page tops (Dec 9): less space around page headings and before the
+   first section. */
+.page-head{ padding: 32px 0 28px; }
+.page-head .frontdoor__mark, #contact-form .frontdoor__mark{ margin-bottom: 16px; }
+.page-head h1:last-child{ margin-bottom: 0; }
+.page-head .btn-row{ margin-top: 20px !important; }
+.page-head + .section, main > .section:first-child{ padding-top: 40px; }
+@media (max-width: 760px){
+  .page-head{ padding: 24px 0 22px; }
+  .page-head + .section, main > .section:first-child{ padding-top: 28px; }
+}
+.frontdoor{ padding: 40px 0 72px; }
+@media (max-width: 760px){ .frontdoor{ padding: 28px 0 52px; } }

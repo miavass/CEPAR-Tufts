@@ -16,29 +16,28 @@
   window.CEPAR_CONTENT = {
 
     /* ---------- History timeline ----------
-       Placeholder entries drawn from CEPAR's current page. Sabrina's history
-       research (directed study, Fall 2026) will replace these and add photos. */
+       From CEPAR's "CEPAR Timeline, 2021-2026" infographic (Dec 2026).
+       Add a year by copying an entry. (image/alt are not shown in the
+       current layout; they're kept in case photos are added back.) */
     timeline: [
-      { year: "2021", title: "The working group begins",
+      { year: "2021", title: "Springboard-funded working group",
         image: "", alt: "",
-        detail: "Tufts researchers and community partners start meeting regularly to learn about each other's work, convened by the Tisch College Community Research Center.",
-        placeholder: true },
-      { year: "Year TBD", title: "Recommendation papers",
+        detail: "An initial group of 15 people, focused on equity in the research process." },
+      { year: "2022", title: "Understanding the Tufts landscape",
         image: "", alt: "",
-        detail: "The group writes two internal papers of recommendations for promoting community-engaged research at Tufts. One is still in development.",
-        placeholder: true },
-      { year: "Year TBD", title: "IRB recommendations",
+        detail: "Hosted convenings, identified barriers and opportunities, and wrote papers on the IRB and on the university." },
+      { year: "2023", title: "Communities of practice",
         image: "", alt: "",
-        detail: "A set of recommendations for the SBER IRB, the point at which participatory research most often stalls.",
-        placeholder: true },
-      { year: "2026", title: "Fall Research Forum",
+        detail: "The first summer retreat and a community-of-practice series." },
+      { year: "2024", title: "Growing the network",
+        image: "", alt: "",
+        detail: "The first Fall Forum and ongoing convenings. The network grows past 70 Tufts researchers." },
+      { year: "2025", title: "Advancing institutional commitment",
+        image: "img/forum-2025-discussion.jpg", alt: "Researchers and community members talking in small groups around tables at the 2025 CEPAR@Tufts forum",
+        detail: "Community-engaged research appears in the Tufts strategic plan, CEPAR brings a proposal to university leadership, and the network reaches 100 researchers." },
+      { year: "2026", title: "Building sustainable infrastructure",
         image: "img/forum-2026-panel.jpg", alt: "Four panelists at a table under a screen reading CEPAR@Tufts Forum, September 18, 2026",
-        detail: "September 18, 2026: researchers give five-minute talks on a current project, then put a critical question to the room.",
-        placeholder: true },
-      { year: "Now", title: "Four subcommittees",
-        image: "", alt: "",
-        detail: "The coalition organizes its work through IRB & ethics, funding & finance, community partnerships, and campus scholar support.",
-        placeholder: true }
+        detail: "Startup funding from the Provost, CEPAR Fellows, the Directory, and more than 140 researchers." }
     ],
 
     /* ---------- CEPAR Fellows ----------

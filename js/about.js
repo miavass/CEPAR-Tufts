@@ -1,10 +1,8 @@
 /* CEPAR@Tufts - About page: history timeline, fellows and supporters.
    Content lives in js/content.js; this file only draws it.
 
-   Timeline interaction: Sabi's idea was "details on hover". Hover alone
-   fails on phones (no hover) and for keyboard users, so details open on
-   hover, on tap/click and on keyboard focus. The last tapped or focused
-   year stays open; hovering previews another without losing it. */
+   Timeline: all six years shown at once in a 3 x 2 grid (Dec 9 redesign;
+   the earlier click-to-reveal version hid too much). */
 (function () {
   "use strict";
 
@@ -29,55 +27,18 @@
   }
   var PH = '<span class="ph-tag">Placeholder</span>';
 
-  /* ---------- Timeline ---------- */
+  /* ---------- Timeline ----------
+     Two rows of three cards, every year's text visible (no clicking).
+     Each card's top bar steps through the palette (tl2--1 ... tl2--6). */
   var tl = document.getElementById("timeline");
   if (tl && D.timeline && D.timeline.length) {
-    var items = D.timeline;
-    var html = '<ol class="tl__track">';
-    items.forEach(function (it, i) {
-      html += '<li><button type="button" class="tl__item" data-i="' + i + '" aria-controls="tl-detail" aria-pressed="false">' +
-        '<span class="tl__year">' + esc(it.year) + "</span>" +
-        photo(it, "Photo", "tl__img") +
-        '<span class="tl__title">' + esc(it.title) + "</span>" +
-        "</button></li>";
-    });
-    html += '</ol><div class="tl__detail" id="tl-detail" aria-live="polite"></div>';
-    tl.innerHTML = html;
-
-    var buttons = tl.querySelectorAll(".tl__item");
-    var detail = document.getElementById("tl-detail");
-    var pinned = 0;
-
-    function show(i) {
-      var it = items[i];
-      detail.innerHTML = (it.placeholder ? PH : "") +
-        '<p class="tl__detail-year">' + esc(it.year) + "</p>" +
-        "<h3>" + esc(it.title) + "</h3><p>" + esc(it.detail) + "</p>";
-      Array.prototype.forEach.call(buttons, function (b, j) {
-        b.classList.toggle("is-active", j === i);
-      });
-    }
-    function pin(i) {
-      pinned = i;
-      Array.prototype.forEach.call(buttons, function (b, j) {
-        b.setAttribute("aria-pressed", j === i ? "true" : "false");
-      });
-      show(i);
-    }
-
-    Array.prototype.forEach.call(buttons, function (b, i) {
-      b.addEventListener("click", function () { pin(i); });
-      b.addEventListener("focus", function () { pin(i); });
-      b.addEventListener("mouseenter", function () { show(i); });
-      b.addEventListener("mouseleave", function () { show(pinned); });
-      b.addEventListener("keydown", function (e) {
-        var to = e.key === "ArrowRight" ? i + 1 : e.key === "ArrowLeft" ? i - 1 : null;
-        if (to === null || to < 0 || to >= buttons.length) return;
-        e.preventDefault();
-        buttons[to].focus();
-      });
-    });
-    pin(0);
+    tl.innerHTML = D.timeline.map(function (it, i) {
+      return '<li class="tl2__item tl2--' + ((i % 6) + 1) + '">' +
+        (it.placeholder ? PH : "") +
+        '<p class="tl2__year">' + esc(it.year) + "</p>" +
+        '<h3 class="tl2__title">' + esc(it.title) + "</h3>" +
+        '<p class="tl2__detail">' + esc(it.detail) + "</p></li>";
+    }).join("");
   }
 
   /* ---------- Fellows ---------- */
