@@ -1,6 +1,6 @@
 /* CEPAR@Tufts - add or update a profile (add-profile.html).
-   Prototype only: nothing is sent. In a real build, submit posts to a
-   review queue that TCRC approves before the directory data is updated.
+   Submissions are emailed through FormSubmit to the address in
+   js/config.js, for TCRC to review before the directory data is updated.
    ?mode=edit opens in "update" mode; ?mode=edit&id=<person> preselects them. */
 (function () {
   "use strict";
@@ -175,44 +175,73 @@
     }
     box.hidden = true;
 
-    // Send by email through FormSubmit (js/config.js). A chosen photo goes
-    // along as an attachment (FormSubmit allows up to 10 MB per submission).
-    var data = new FormData(form);
-    data.delete("photo");
-    if ($("f-photo").files.length) data.append("attachment", $("f-photo").files[0]);
+    // Send by email through FormSubmit (js/config.js) as a normal form
+    // submit: the browser goes to FormSubmit, which emails the answers and
+    // sends the person back here (?sent=...). No background request, so no
+    // cross-site (CORS) errors. A chosen photo goes as an attachment.
+    var cfg = window.CEPAR_FORM || {};
+    var done = function () {
+      form.hidden = true;
+      showDone(mode);
+    };
+    if (!cfg.live) { done(); return; }
+
     var who = $("f-name").value.trim();
-    data.append("form_type", mode === "edit" ? "Profile update" : "New profile");
-    data.append("_subject", (mode === "edit" ? "CEPAR profile update: " : "New CEPAR profile: ") + who);
+    function hidden(name, value) {
+      var el = form.querySelector('input[type="hidden"][name="' + name + '"]');
+      if (!el) {
+        el = document.createElement("input");
+        el.type = "hidden";
+        el.name = name;
+        form.appendChild(el);
+      }
+      el.value = value;
+    }
+    hidden("_subject", (mode === "edit" ? "CEPAR profile update: " : "New CEPAR profile: ") + who);
+    hidden("_template", "table");
+    hidden("_captcha", "false");
+    hidden("form_type", mode === "edit" ? "Profile update" : "New profile");
+    var back = new URL(window.location.href);
+    back.search = "?sent=" + (mode === "edit" ? "edit" : "new");
+    back.hash = "";
+    hidden("_next", back.toString());
     if (mode === "edit" && pick.value) {
       var existing = C.byId(pick.value);
-      data.set("existing_profile", existing ? existing.name : pick.value);
+      hidden("existing_profile_name", existing ? existing.name : pick.value);
     }
+    var photo = $("f-photo");
+    if (photo.files.length) { photo.name = "attachment"; } else { photo.disabled = true; }
 
     var btn = $("submit-btn");
-    var label = btn.textContent;
     btn.disabled = true;
     btn.textContent = "Sending…";
-    window.CEPAR_SEND(data).then(function () {
-      form.hidden = true;
-      $("done-msg").textContent = mode === "edit"
-        ? "Your changes will be reviewed before your profile is updated. Your current profile stays up in the meantime."
-        : "It will be reviewed before it appears in the directory. If anything needs checking, you'll get an email.";
-      $("done").hidden = false;
-      $("done").focus();
-    }, function (err) {
-      btn.disabled = false;
-      btn.textContent = label;
-      box.innerHTML = "<p><b>Your profile wasn't sent.</b> " + C.esc(err.message) +
-        ' If it keeps happening, email <a href="mailto:tcrc@tufts.edu">tcrc@tufts.edu</a>.</p>';
-      box.hidden = false;
-      box.focus();
-    });
+    form.action = cfg.action;
+    form.method = "POST";
+    form.enctype = "multipart/form-data";
+    form.submit();
   });
 
+  function showDone(mode) {
+    $("done-msg").textContent = mode === "edit"
+      ? "Your changes will be reviewed before your profile is updated. Your current profile stays up in the meantime."
+      : "It will be reviewed before it appears in the directory. If anything needs checking, you'll get an email.";
+    $("done").hidden = false;
+    $("done").focus();
+  }
+
   // Live sending vs prototype mode: adjust the wording so it's never misleading.
-  if (window.CEPAR_SEND && window.CEPAR_SEND.live) {
+  if (window.CEPAR_FORM && window.CEPAR_FORM.live) {
     $("proto-note").hidden = true;
     $("done-proto").hidden = true;
+  }
+
+  // Back from FormSubmit after a successful send.
+  var sent = new URLSearchParams(window.location.search).get("sent");
+  if (sent === "new" || sent === "edit") {
+    form.hidden = true;
+    $("proto-note").hidden = true;
+    $("done-proto").hidden = true;
+    showDone(sent);
   }
 
   // Error summary links move focus to the field.
